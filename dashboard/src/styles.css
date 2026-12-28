@@ -1,4 +1,4 @@
-:root { --bg: #ecebe6; --ink: #121212; --muted: #5f5f59; --card: #fff; --orange: #ff5a1f;
+:root { --top: 72px; --bg: #ecebe6; --ink: #121212; --muted: #5f5f59; --card: #fff; --orange: #ff5a1f;
   font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 500; font-size: 14px; background: var(--bg); color: var(--ink); }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -81,13 +81,12 @@ tbody tr:hover { background: #f6f5f0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* Sandbox */
-.top .open { margin-left: auto; background: var(--orange); border-color: var(--orange); color: var(--ink); padding: 7px 14px; }
 .sandbox { padding: 14px 20px 20px; display: grid; gap: 12px; }
 .loading { padding: 40px; }
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .group span { font-family: "Space Mono", monospace; font-size: 12px; color: var(--muted); }
-.group button, .inspector button, .scoreboard button, .drawer > header button { padding: 6px 11px; font-size: 13px; }
+.group button, .inspector button, .scoreboard button { padding: 6px 11px; font-size: 13px; }
 .stage { position: relative; border: 2px solid var(--ink); background-color: #fff; background-image: radial-gradient(#c9c8c1 1px, transparent 1px); background-size: 22px 22px; overflow: hidden; }
 .stage svg { display: block; width: 100%; max-height: calc(100vh - 220px); min-height: 320px; touch-action: none; user-select: none; }
 .wire { cursor: pointer; }
@@ -124,21 +123,27 @@ tbody tr:hover { background: #f6f5f0; }
 .scoreboard b { font-size: 24px; font-variant-numeric: tabular-nums; }
 .scoreboard b.low { color: var(--orange); }
 .inspector { position: absolute; right: 12px; bottom: 12px; width: 260px; background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 12px; display: grid; gap: 10px; }
-.inspector header, .drawer > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.inspector header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .inspector label { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 13px; }
 .inspector input, .inspector select { grid-column: 1 / -1; width: 100%; accent-color: var(--orange); font: inherit; }
 .inspector output { font-family: "Space Mono", monospace; }
 .inspector p { color: var(--muted); font-size: 12px; }
 .buttons { display: flex; gap: 8px; }
 .help { color: var(--muted); }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(1040px, 100%); overflow: auto; background: var(--bg); border-left: 4px solid var(--orange); box-shadow: -18px 0 40px rgb(0 0 0 / .25); transform: translateX(105%); visibility: hidden; transition: transform .25s, visibility .25s; padding: 18px; }
-.drawer.shown { transform: none; visibility: visible; }
-.drawer .scenarios, .drawer .cards { grid-template-columns: 1fr 1fr; }
-.drawer .scenarios .run { grid-column: 1 / -1; }
-.drawer .charts { grid-template-columns: minmax(0, 1fr); }
-.drawer .flow { display: none; }
+.split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr); height: calc(100vh - var(--top)); padding: 0; max-width: none; margin: 0; gap: 0; }
+.pane { min-width: 0; overflow: auto; }
+.compare { border-left: 4px solid var(--orange); padding: 16px 18px; container-type: inline-size; }
+.compare .scenarios, .compare .cards { grid-template-columns: 1fr 1fr; }
+.compare .scenarios .run { grid-column: 1 / -1; }
+.compare .charts { grid-template-columns: minmax(0, 1fr); }
+.compare .flow { display: none; }
 .bench { display: grid; gap: 16px; }
 .bench-status { font-family: "Space Mono", monospace; font-size: 12px; margin: 12px 0; }
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .pane { overflow: visible; }
+  .compare { border-left: 0; border-top: 4px solid var(--orange); }
+}
 @media (max-width: 700px) {
   .sandbox { padding: 10px; }
   .scoreboard { position: static; flex-wrap: wrap; }

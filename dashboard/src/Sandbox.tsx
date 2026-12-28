@@ -17,6 +17,7 @@ export default function Sandbox() {
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number; x: number; y: number } | null>(null);
   const [wiring, setWiring] = useState<{ from: string; x: number; y: number } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const [resetting, setResetting] = useState(false);
   const editing = useRef(0); // ignores poll results that started before an edit
 
   const refresh = useCallback(async () => {
@@ -49,6 +50,17 @@ export default function Sandbox() {
     editing.current++;
     await refresh();
   }, [refresh]);
+
+  const reset = async () => {
+    setResetting(true);
+    editing.current++;
+    await fetch("/api/mesh/reset", { method: "POST" }).catch(() => null);
+    editing.current++;
+    setSelected("");
+    setMessage("");
+    await refresh();
+    setResetting(false);
+  };
 
   const point = (e: React.PointerEvent) => {
     const matrix = svg.current!.getScreenCTM()!.inverse();
@@ -110,14 +122,14 @@ export default function Sandbox() {
       <div className="toolbar">
         <div className="group">
           <span>Add</span>
-          {PALETTE.map((p) => <button key={p.name} onClick={() => add(p.name, p.kind)}>{p.name}</button>)}
+          {PALETTE.map((p) => <button disabled={resetting} key={p.name} onClick={() => add(p.name, p.kind)}>{p.name}</button>)}
         </div>
         <div className="group">
           <span>Break</span>
-          <button onClick={() => chaos(into("Payments").slice(0, 1), { cut: true })}>Cut one Payments wire</button>
-          <button onClick={() => chaos(into("Bank"), { delay_ms: 200 })}>Slow the Bank</button>
-          <button onClick={() => chaos(into("Stock DB"), { error: 0.5 })}>Flaky database</button>
-          <button onClick={async () => { editing.current++; await fetch("/api/mesh/reset", { method: "POST" }).catch(() => null); setSelected(""); setMessage(""); refresh(); }}>Reset</button>
+          <button disabled={resetting} onClick={() => chaos(into("Payments").slice(0, 1), { cut: true })}>Cut one Payments wire</button>
+          <button disabled={resetting} onClick={() => chaos(into("Bank"), { delay_ms: 200 })}>Slow the Bank</button>
+          <button disabled={resetting} onClick={() => chaos(into("Stock DB"), { error: 0.5 })}>Flaky database</button>
+          <button disabled={resetting} onClick={reset}>Reset</button>
         </div>
       </div>
       <div className="stage">
