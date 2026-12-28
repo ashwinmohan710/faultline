@@ -1,19 +1,23 @@
 # FaultLine
 
-A distributed-systems testbed for a payment service. It injects latency, errors, lost requests and
+A distributed-systems testbed for a payment service, with a visual sandbox: draw services, wire them
+together, damage any wire and watch retries, circuit breakers and replicas respond to live traffic.
+
+It also injects latency, errors, lost requests and
 outages into a dependency, sends the same load through four resilience policies at once and compares
 tail latency, throughput and recovery.
 
-![Comparison during a service outage](docs/outage.png)
+![Sandbox with a cut wire and a flaky database](docs/sandbox.png)
 
 ## Components
 
 | Component | Language | Role |
 | --- | --- | --- |
 | Gateway | Go | Applies timeout, retry and circuit breaker policies |
+| Sandbox mesh | Go | Runs the drawn topology; each box is an HTTP handler with per-wire faults |
 | Payment processor | Go | The dependency, with injectable faults |
 | Lab | Python, FastAPI | Generates load, injects faults and computes results |
-| Dashboard | React, TypeScript | Side-by-side comparison of policies |
+| Dashboard | React, TypeScript | Sandbox canvas and side-by-side policy comparison |
 
 Telemetry: the Go services export traces with OpenTelemetry to Jaeger, and the gateway exposes
 Prometheus metrics.

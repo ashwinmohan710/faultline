@@ -8,11 +8,14 @@ services:
       UPSTREAM_URL: http://upstream:9001
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
     depends_on: [upstream]
+  mesh:
+    build: { context: ./services, args: { CMD: mesh } }
+    environment: { OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318" }
   lab:
     build: .
-    environment: { GATEWAY_URL: "http://gateway:9000", UPSTREAM_URL: "http://upstream:9001" }
+    environment: { GATEWAY_URL: "http://gateway:9000", UPSTREAM_URL: "http://upstream:9001", MESH_URL: "http://mesh:9100" }
     ports: ["127.0.0.1:8000:8000"]
-    depends_on: [gateway]
+    depends_on: [gateway, mesh]
   prometheus:
     image: prom/prometheus:v2.55.1
     volumes: ["./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]

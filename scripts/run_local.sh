@@ -5,5 +5,6 @@ cd "$(dirname "$0")/.."
 (cd services && go build -o ../bin/ ./cmd/...)
 ./bin/upstream & UPSTREAM=$!
 ./bin/gateway & GATEWAY=$!
-trap 'kill $UPSTREAM $GATEWAY' EXIT
+./bin/mesh & MESH=$!
+trap 'kill $UPSTREAM $GATEWAY $MESH' EXIT
 python -m uvicorn lab.app:app --port 8092 --log-level warning
