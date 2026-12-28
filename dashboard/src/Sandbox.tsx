@@ -128,22 +128,27 @@ export default function Sandbox() {
             if (!a || !b) return null;
             const path = curve(a, b);
             const mid = path.at(0.5);
-            const wire = state.wires[e.id];
-            const open = wire?.breaker === "open";
-            const label = e.cut ? "cut" : [e.delay_ms ? `+${e.delay_ms} ms` : "", e.loss ? `${Math.round(e.loss * 100)}% lost` : "", e.error ? `${Math.round(e.error * 100)}% errors` : ""].filter(Boolean).join(", ");
             return (
               <g key={e.id} className={`wire ${faulty(e) ? "faulty" : ""} ${e.cut ? "cut" : ""} ${selected === e.id ? "picked" : ""}`} role="button" tabIndex={0} aria-label={`Wire ${a.name} to ${b.name}`}
                 onPointerDown={(ev) => { ev.stopPropagation(); setSelected(e.id); }} onKeyDown={(ev) => ev.key === "Enter" && setSelected(e.id)}>
                 <path className="hit" d={path.d} />
                 <path className="line" d={path.d} />
                 {e.cut && <path className="slash" d={`M${mid.x - 9},${mid.y - 12} l8,24 M${mid.x + 1},${mid.y - 12} l8,24`} />}
-                {(label || open) && (
-                  <text x={mid.x} y={mid.y - 18}>{[label, open ? "breaker open" : ""].filter(Boolean).join(" | ")}</text>
-                )}
               </g>
             );
           })}
           <Traffic state={{ ...state, nodes }} />
+          {state.edges.map((e) => {
+            const a = byId.get(e.from);
+            const b = byId.get(e.to);
+            if (!a || !b) return null;
+            const mid = curve(a, b).at(0.5);
+            const wire = state.wires[e.id];
+            const open = wire?.breaker === "open";
+            const label = e.cut ? "cut" : [e.delay_ms ? `+${e.delay_ms} ms` : "", e.loss ? `${Math.round(e.loss * 100)}% lost` : "", e.error ? `${Math.round(e.error * 100)}% errors` : ""].filter(Boolean).join(", ");
+            const text = [label, open ? "breaker open" : ""].filter(Boolean).join(" | ");
+            return text && <text key={e.id} className="tag" x={mid.x} y={mid.y - 18}>{text}</text>;
+          })}
           {wiring && <line className="draft" x1={byId.get(wiring.from)!.x + W} y1={byId.get(wiring.from)!.y + H / 2} x2={wiring.x} y2={wiring.y} />}
           {nodes.map((n) => {
             const incoming = state.edges.filter((e) => e.to === n.id).map((e) => state.wires[e.id]).filter(Boolean);

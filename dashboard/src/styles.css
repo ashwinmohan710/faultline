@@ -32,9 +32,9 @@ button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .hop.failing span { color: var(--ink); }
 .circuit.open { color: #c2370a !important; font-weight: 700; }
 .circuit.half_open { color: #9a6a00 !important; }
-.wire { height: 6px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 20px); opacity: .25; }
-.wire.moving { opacity: 1; animation: flow .6s linear infinite; }
-.wire.broken { background-image: repeating-linear-gradient(90deg, var(--orange) 0 10px, transparent 10px 20px); animation-duration: 1.8s; }
+.flow .wire { height: 6px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 20px); opacity: .25; }
+.flow .wire.moving { opacity: 1; animation: flow .6s linear infinite; }
+.flow .wire.broken { background-image: repeating-linear-gradient(90deg, var(--orange) 0 10px, transparent 10px 20px); animation-duration: 1.8s; }
 @keyframes flow { to { background-position: 20px 0; } }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .cards article { border-top: 10px solid var(--c); display: grid; transition: transform .15s, box-shadow .15s; }
@@ -74,7 +74,7 @@ tbody tr:hover { background: #f6f5f0; }
   .scenarios, .cards { grid-template-columns: 1fr 1fr; }
   .charts, .flow { grid-template-columns: minmax(0, 1fr); }
   .flow { gap: 10px; }
-  .wire { display: none; }
+  .flow .wire { display: none; }
   .scenarios .run { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) { main, .top { padding-inline: 14px; } .cards { grid-template-columns: minmax(0, 1fr); } }
@@ -98,7 +98,7 @@ tbody tr:hover { background: #f6f5f0; }
 .wire.faulty .line { stroke: var(--orange); stroke-dasharray: 8 6; }
 .wire.cut .line { stroke-dasharray: 3 9; stroke-width: 4; }
 .wire .slash { stroke: var(--orange); stroke-width: 4; fill: none; }
-.wire text { text-anchor: middle; font-family: "Space Mono", monospace; font-size: 14px; fill: #8f2600; paint-order: stroke; stroke: #fff; stroke-width: 4; }
+.tag { pointer-events: none; text-anchor: middle; font-family: "Space Mono", monospace; font-size: 14px; fill: #8f2600; paint-order: stroke; stroke: #fff; stroke-width: 4; }
 .dot.ok { fill: #0c9b6a; }
 .dot.failed { fill: #e0301e; }
 .dot.rejected { fill: #ff5a1f; }
